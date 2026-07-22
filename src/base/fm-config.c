@@ -312,10 +312,6 @@ void fm_config_load_from_key_file(FmConfig* cfg, GKeyFile* kf)
     g_strfreev(cfg->modules_whitelist);
     cfg->modules_whitelist = g_key_file_get_string_list(kf, "config", "modules_whitelist", NULL, NULL);
 
-#ifdef USE_UDISKS
-    fm_key_file_get_bool(kf, "config", "show_internal_volumes", &cfg->show_internal_volumes);
-#endif
-
     fm_key_file_get_int(kf, "ui", "big_icon_size", &cfg->big_icon_size);
     fm_key_file_get_int(kf, "ui", "small_icon_size", &cfg->small_icon_size);
     fm_key_file_get_int(kf, "ui", "pane_icon_size", &cfg->pane_icon_size);
@@ -549,9 +545,6 @@ void fm_config_save(FmConfig* cfg, const char* name)
                 _save_drop_action(str, cfg, drop_default_action);
                 _save_config_bool(str, cfg, defer_content_test);
                 _save_config_bool(str, cfg, quick_exec);
-#ifdef USE_UDISKS
-                _save_config_bool(str, cfg, show_internal_volumes);
-#endif
                 _save_config_string(str, cfg, terminal);
                 _save_config_string(str, cfg, archiver);
                 _save_config_string(str, cfg, format_cmd);

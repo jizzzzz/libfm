@@ -7,20 +7,14 @@ Uploaders: Andrew Lee (李健秋) <ajqlee@debian.org>,
            ChangZhuo Chen (陳昌倬) <czchen@debian.org>,
            Martin Bagge <brother@bsnet.se>
 Build-Depends: debhelper-compat (= 13),
-               autotools-dev <!stage1>,
                dpkg-dev (>= 1.17.14),
-               gtk-doc-tools <!stage1>,
-               intltool,
-               libdbus-glib-1-dev <!stage1>,
-               libexif-dev <!stage1>,
+               gettext,
                libglib2.0-dev,
-               libglib2.0-doc <!stage1>,
-               libgtk-3-dev <!stage1>,
-               libgtk-3-doc <!stage1>,
-               libmenu-cache-dev (>= 0.5.0) <!stage1>,
-               libtool,
+               libgtk-3-dev,
+               libmenu-cache-dev (>= 0.5.0),
+               meson (>= 0.61.0),
+               ninja-build,
                pkgconf,
-               valac <!stage1>,
 Rules-Requires-Root: no
 Standards-Version: 4.7.0
 Homepage: https://github.com/lxde/libfm
@@ -33,7 +27,6 @@ Replaces: libfm4
 Breaks: libfm4 (<< ${source:Version})
 Architecture: any
 Multi-Arch: same
-Build-Profiles: <!stage1>
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${misc:Depends},
          ${shlibs:Depends},
@@ -77,11 +70,9 @@ Package: libfm-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Build-Profiles: <!stage1>
 Depends: ${misc:Depends},
          libfm4t64 (= ${binary:Version}),
          libfm-extra-dev (= ${binary:Version})
-Suggests: libfm-doc
 Description: file management support (core development files)
  LibFM provides file management functions built on top of Glib/GIO,
  giving a convenient higher-level API.
@@ -95,7 +86,6 @@ Multi-Arch: same
 Depends: ${misc:Depends},
          libfm-extra4t64 (= ${binary:Version}),
          libglib2.0-dev
-Provides: libfm-dev <stage1>
 Description: file management support (libfm-extra development files)
  LibFM provides file management functions built on top of Glib/GIO,
  giving a convenient higher-level API.
@@ -106,7 +96,6 @@ Package: libfm-gtk3-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Build-Profiles: <!stage1>
 Depends: ${misc:Depends},
          libfm-dev (= ${binary:Version}),
          libfm-gtk3-4t64 (= ${binary:Version}),
@@ -117,25 +106,10 @@ Description: file management support (GTK+ GUI development files)
  .
  This package contains the development files for builds using GTK+ library.
 
-Package: libfm-doc
-Section: doc
-Architecture: all
-Multi-Arch: foreign
-Build-Profiles: <!stage1>
-Depends: ${misc:Depends}
-Recommends: libglib2.0-doc,
-            libgtk-3-doc
-Description: file management support (development documentation)
- LibFM provides file management functions built on top of Glib/GIO,
- giving a convenient higher-level API.
- .
- This package contains the development HTML documentation.
-
 Package: libfm-data
 Section: misc
 Architecture: all
 Multi-Arch: foreign
-Build-Profiles: <!stage1>
 Depends: ${misc:Depends}
 Breaks: libfm0,
         libfm1
@@ -151,7 +125,6 @@ Package: libfm-gtk-data
 Section: misc
 Architecture: all
 Multi-Arch: foreign
-Build-Profiles: <!stage1>
 Depends: ${misc:Depends}
 Breaks: libfm-gtk0,
         libfm-gtk-bin (<< 1.0)
@@ -168,45 +141,22 @@ Replaces: libfm-gtk3-4
 Breaks: libfm-gtk3-4 (<< ${source:Version})
 Architecture: any
 Multi-Arch: same
-Build-Profiles: <!stage1>
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${misc:Depends},
          ${shlibs:Depends},
          libfm4t64 (= ${binary:Version}),
          libfm-gtk-data
 Recommends: eject
-Suggests: libfm-tools,
-          nautilus-actions
+Suggests: nautilus-actions
 Description: file management support (GTK+ 3.0 GUI library)
  LibFM provides file management functions built on top of Glib/GIO
  giving a convenient higher-level API.
  .
  This package contains the GTK+ version 3.0 GUI.
 
-Package: libfm-tools
-Section: misc
-Architecture: any
-Build-Profiles: <!stage1>
-Depends: ${misc:Depends},
-         ${shlibs:Depends},
-         libfm-gtk3-4t64,
-         libfm-modules
-Conflicts: libfm-gtk-bin,
-           lxshortcut
-Replaces: libfm-gtk-bin,
-          lxshortcut
-Provides: libfm-gtk-bin,
-          lxshortcut
-Description: file management support (utilities)
- LibFM provides file management functions built on top of Glib/GIO
- giving a convenient higher-level API.
- .
- This package contains applications libfm-pref-apps and lxshortcut.
-
 Package: libfm-modules
 Architecture: any
 Multi-Arch: same
-Build-Profiles: <!stage1>
 Depends: ${misc:Depends},
          ${shlibs:Depends}
 Description: file management support (loadable modules for library)

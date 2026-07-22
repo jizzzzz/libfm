@@ -1,27 +1,9 @@
 #!/usr/bin/make -f
 
-DEB_HOST_MULTIARCH ?= $(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
-
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
-CONFIGURE_OPTIONS = --with-gtk=3
-
-ifneq ($(filter stage1,$(DEB_BUILD_PROFILES)),)
-CONFIGURE_OPTIONS += --with-extra-only
-else
-CONFIGURE_OPTIONS += --enable-udisks
-ifeq ($(filter nodoc,$(DEB_BUILD_OPTIONS)),)
-ifneq ($(filter libfm-doc,$(shell dh_listpackages)),)
-CONFIGURE_OPTIONS += --enable-gtk-doc
-endif
-endif
-endif
-
 %:
-	dh ${@}
-
-override_dh_auto_configure:
-	dh_auto_configure -- $(CONFIGURE_OPTIONS)
+	dh ${@} --buildsystem=meson
 
 override_dh_auto_install:
 	dh_auto_install
@@ -32,25 +14,6 @@ override_dh_auto_install:
 		mv debian/tmp/usr/include/libfm-1.0/$$file debian/libfm-extra-dev/usr/include/libfm-1.0/; \
 	done
 
-	# removing unused files
-	rm -f debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/*.a
-	rm -f debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/*.la
-
-override_dh_install:
-ifneq ($(filter nodoc,$(DEB_BUILD_OPTIONS)),)
-	# in nodoc mode no documentation will be installed
-	mkdir -p debian/tmp/usr/share/gtk-doc/html/libfm
-endif
-	dh_install
-
-override_dh_installchangelogs:
-	dh_installchangelogs NEWS
-
 override_dh_makeshlibs:
 	# modules are not shared libs so disable processing for them
 	dh_makeshlibs -X/modules/
-
-ifneq ($(filter stage1,$(DEB_BUILD_PROFILES)),)
-override_dh_auto_test:
-	# will not work for stage1
-endif
